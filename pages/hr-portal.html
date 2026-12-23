@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Portal — HR & EMPLOYEE MANAGEMENT | Aivensys</title>
+    <meta name="description" content="HR and employee management. Handle attendance, leave, payroll and HR reports for your people.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: '#0E246E', cyan: '#108AD9', orange: '#F67B0B', purple: '#9308A7' },
+                    fontFamily: { sans: ['DM Sans', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("aivensys-theme") === "dark") {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <script src="../script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+    <style>
+        /* ===== BIG-BY-DEFAULT PRODUCT DETAIL PAGE ===== */
+        .product-detail-hero { position: relative; overflow: hidden; }
+        .product-shot {
+            border-radius: 30px;
+            overflow: hidden;
+            border: 2px solid #ffffff;
+            background: #F8FAFF;
+            box-shadow: 0 35px 80px -25px rgba(14, 36, 110, .28);
+        }
+        .product-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .product-shot img.contain { object-fit: contain; padding: 2rem; background: #ffffff; }
+        .product-shot::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0 0;
+            height: 90px;
+            background: linear-gradient(to top, rgba(14, 36, 110, .18), transparent);
+            pointer-events: none;
+        }
+        .detail-accent-bar {
+            height: 8px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, var(--c1), var(--c2), #F67B0B);
+        }
+        .detail-feature-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(8, 123, 217, .14);
+            border-radius: 24px;
+            box-shadow: 0 18px 40px -22px rgba(14, 36, 110, .2);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .detail-feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 50px -20px rgba(8, 123, 217, .3);
+        }
+        .detail-note {
+            border-radius: 28px;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 10%, #FFFFFF), color-mix(in srgb, var(--c2) 10%, #FFFFFF));
+        }
+        .dark .detail-feature-card { background: #101E40; border-color: rgba(120, 165, 255, .18); }
+        .dark .detail-note { background: linear-gradient(135deg, #13234A, #1B1640); }
+        .dark .product-shot { border-color: rgba(120, 165, 255, .22); background: #101E40; }
+        .dark .product-shot::after { background: linear-gradient(to top, rgba(7, 18, 41, .45), transparent); }
+
+        .detail-chip {
+            background: #F5F9FF;
+            color: #10266E;
+            border: 2px solid color-mix(in srgb, var(--chip) 18%, transparent);
+        }
+        .detail-chip:hover { background: color-mix(in srgb, var(--chip) 10%, #FFFFFF); border-color: var(--chip); }
+        .detail-chip-active { background: linear-gradient(135deg, #9308A7, #5514B7); color: #ffffff; border-color: transparent; }
+        .dark .detail-chip { background: #101E40; color: #E8F0FF; }
+        .dark .detail-chip-active { background: linear-gradient(135deg, #9308A7, #5514B7); color: #ffffff; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../imgs/favicon.svg">
+    <link rel="apple-touch-icon" href="../imgs/favicon.svg">
+</head>
+<body class="bg-white text-navy" style="--c1:#9308A7; --c2:#5514B7;">
+
+<!-- ================= TOP BAR ================= -->
+<div class="bg-gradient-to-r from-[#0E246E] via-[#5514B7] to-[#087BD9] text-white/85 text-xs">
+    <div class="max-w-7xl mx-auto px-5 flex items-center gap-4 h-9">
+        <div class="flex items-center gap-4 shrink-0">
+            <a href="tel:+919720299864" class="flex items-center gap-1.5 hover:text-white transition-colors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5 text-[#F67B0B]"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+                <span class="hidden sm:inline">+91 97202 99864</span>
+            </a>
+            <a href="mailto:hello@aivensys.com" class="hidden md:flex items-center gap-1.5 hover:text-white transition-colors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5 text-[#F67B0B]"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <span>hello@aivensys.com</span>
+            </a>
+        </div>
+        <div class="relative flex-1 overflow-hidden whitespace-nowrap">
+            <div class="marquee-track">
+                <span class="shrink-0 px-6 tracking-wide">AIVENSYS SOFTWARE SOLUTIONS &#10022; App Development &#10022; Website Development &#10022; Software Development &#10022; Digital Marketing &#10022;</span>
+                <span class="shrink-0 px-6 tracking-wide">AIVENSYS SOFTWARE SOLUTIONS &#10022; App Development &#10022; Website Development &#10022; Software Development &#10022; Digital Marketing &#10022;</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 pl-3 border-l border-white/20">
+            <a href="#" aria-label="Facebook" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#F67B0B] hover:text-white transition-colors"><svg viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7Z"/></svg></a>
+            <a href="#" aria-label="Instagram" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#F67B0B] hover:text-white transition-colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="LinkedIn" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#F67B0B] hover:text-white transition-colors"><svg viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5"><path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1a3.6 3.6 0 0 1 3.2-1.8c3.4 0 4 2.2 4 5v6.7h-3.4v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v6H9V9Z"/></svg></a>
+        </div>
+    </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="sticky top-0 z-50 bg-white shadow-sm">
+    <nav class="max-w-7xl mx-auto px-5 py-2.5 flex justify-between items-center">
+        <a href="../index.html"><img src="../imgs/logo.jpg" alt="Aivensys Logo" class="w-40 h-auto"></a>
+
+        <div class="hidden md:flex items-center gap-7 font-semibold text-[13px]">
+            <a href="../index.html" class="nav-link hover:text-cyan">Home</a>
+
+            <a href="about.html" class="nav-link hover:text-cyan">About</a>
+
+            <a href="services.html" class="nav-link hover:text-cyan">Services</a>
+
+            <a href="blogs.html" class="nav-link hover:text-cyan">Blogs</a>
+
+            <a href="contact.html" class="nav-link hover:text-cyan">Contact Us</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-3">
+
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch light or dark mode" aria-pressed="false" title="Light / Dark Mode">
+                <span class="theme-toggle-track">
+                    <span class="theme-toggle-knob"></span>
+                    <span class="theme-icon sun" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    </span>
+                    <span class="theme-icon moon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                    </span>
+                </span>
+            </button>
+            <a href="contact.html" class="nav-cta bg-navy text-white px-5 py-2.5 rounded-full text-sm hover:bg-cyan transition">Let&apos;s Talk &rarr;</a>
+        </div>
+
+        <div class="flex items-center gap-3 md:hidden">
+
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch light or dark mode" aria-pressed="false" title="Light / Dark Mode">
+                <span class="theme-toggle-track">
+                    <span class="theme-toggle-knob"></span>
+                    <span class="theme-icon sun" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    </span>
+                    <span class="theme-icon moon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                    </span>
+                </span>
+            </button>
+            <button id="menuBtn" class="text-xl" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU (side drawer) -->
+    <div id="menuOverlay" class="mobile-drawer-overlay md:hidden" aria-hidden="true"></div>
+    <aside id="mobileMenu" class="mobile-drawer md:hidden" aria-label="Mobile navigation">
+        <div class="mobile-drawer-head">
+            <a href="../index.html" class="inline-flex items-center gap-2">
+                <img src="../imgs/logo.jpg" alt="Aivensys Logo" class="h-9 w-auto">
+            </a>
+            <button id="menuClose" class="mobile-drawer-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="flex flex-col">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="blogs.html" class="nav-link">Blogs</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        </nav>
+        <a href="contact.html" class="mobile-drawer-cta nav-cta bg-navy text-white px-5 py-3 rounded-full text-sm font-semibold hover:bg-cyan transition">Let&apos;s Talk &rarr;</a>
+    </aside>
+
+</header>
+
+
+<!-- ================= PRODUCT TOP IMAGE ================= -->
+<section class="subpage-gradient product-detail-hero py-10 sm:py-14 lg:py-20">
+    <div class="absolute -left-32 top-0 h-96 w-96 rounded-full opacity-15 blur-[110px] pointer-events-none" style="background:#9308A7"></div>
+    <div class="absolute -right-32 bottom-0 h-96 w-96 rounded-full opacity-15 blur-[110px] pointer-events-none" style="background:#5514B7"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl px-6">
+        <div class="reveal reveal-up mb-8 flex flex-wrap items-center justify-between gap-4">
+            <a href="../index.html#products" class="inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-base font-bold text-[#10266E] shadow-sm transition hover:-translate-y-0.5 hover:text-[#087BD9] sm:text-lg">
+                <span>&larr;</span> Back to All Products
+            </a>
+            <span class="inline-flex items-center gap-3 rounded-full px-6 py-3 text-base font-extrabold text-white shadow-md sm:text-lg" style="background:linear-gradient(135deg, #9308A7, #5514B7)">
+                <span class="h-3 w-3 rounded-full bg-[#22C55E]"></span>
+                For HR & People Teams
+            </span>
+        </div>
+
+        <!-- PRODUCT IMAGE ON TOP -->
+        <div class="reveal reveal-zoom product-shot relative">
+            <div class="aspect-[16/9] w-full">
+                <img src="../imgs/HR_portal.jpg" alt="HR Portal - Employee and HR Management" class="" onerror="this.style.opacity='0'">
+            </div>
+            <div class="absolute left-6 top-6 rounded-2xl px-5 py-3 text-lg font-black text-white shadow-xl sm:text-xl" style="background:linear-gradient(135deg, #9308A7, #5514B7)">06 &nbsp;/&nbsp; HR PORTAL</div>
+        </div>
+        <div class="detail-accent-bar reveal reveal-up mt-8"></div>
+    </div>
+</section>
+
+<!-- ================= BIG HEADING + BIG TEXT BELOW IMAGE ================= -->
+<section class="subpage-surface py-14 sm:py-20">
+    <div class="mx-auto max-w-5xl px-6">
+        <p class="reveal reveal-up text-lg font-extrabold tracking-[4px] text-[#F67B0B] sm:text-xl">HR & EMPLOYEE MANAGEMENT</p>
+        <h1 class="reveal reveal-up mt-4 text-5xl font-extrabold leading-[1.08] tracking-tight text-[#10266E] sm:text-6xl lg:text-7xl">
+            HR Portal
+        </h1>
+        <p class="reveal reveal-up mt-7 text-2xl font-bold leading-relaxed text-[#087BD9] sm:text-3xl">
+            HR and employee management. Handle attendance, leave, payroll and HR reports for your people.
+        </p>
+        <p class="reveal reveal-up mt-6 text-xl leading-relaxed text-[#64748B] sm:text-2xl">
+            HR Portal gives your people team a single, dependable home for employee data. Attendance, leave, payroll and reports are organised together, making everyday HR work faster, fairer and far less manual.
+        </p>
+
+        <div class="reveal reveal-up mt-10 flex flex-wrap gap-4">
+            <a href="contact.html?product=HR%20Portal" class="inline-flex items-center gap-3 rounded-full px-8 py-4 text-lg font-extrabold text-white shadow-xl transition duration-300 hover:-translate-y-1 sm:text-xl" style="background:linear-gradient(135deg, #9308A7, #5514B7, #F67B0B)">
+                Request a Demo <span class="text-2xl">&rarr;</span>
+            </a>
+            <a href="../index.html#products" class="inline-flex items-center gap-3 rounded-full border-2 px-8 py-4 text-lg font-extrabold text-[#10266E] transition duration-300 hover:-translate-y-1 sm:text-xl" style="border-color:color-mix(in srgb, #9308A7 30%, transparent)">
+                Explore All Products
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= WHAT IT COVERS (LARGE CARDS) ================= -->
+<section class="subpage-surface-2 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal reveal-up mx-auto max-w-3xl text-center">
+            <span class="inline-block h-2 w-24 rounded-full" style="background:linear-gradient(90deg, #9308A7, #5514B7, #F67B0B)"></span>
+            <h2 class="mt-5 text-4xl font-extrabold leading-tight text-[#10266E] sm:text-5xl">What HR Portal Covers</h2>
+            <p class="mt-5 text-xl leading-relaxed text-[#64748B] sm:text-2xl">Everything your team needs, in one clear and connected place.</p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+
+                <div class="reveal reveal-up detail-feature-card p-7 sm:p-9" style="transition-delay:0.00s">
+                    <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-extrabold text-white shadow-lg" style="background:linear-gradient(135deg, #9308A7, #5514B7)">01</div>
+                    <h3 class="text-2xl font-extrabold leading-snug text-[#10266E] sm:text-3xl">Employee management</h3>
+                    <p class="mt-3 text-lg leading-relaxed text-[#64748B] sm:text-xl">Maintain complete employee records, joining details and department information in one place.</p>
+                </div>
+                <div class="reveal reveal-up detail-feature-card p-7 sm:p-9" style="transition-delay:0.07s">
+                    <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-extrabold text-white shadow-lg" style="background:linear-gradient(135deg, #9308A7, #5514B7)">02</div>
+                    <h3 class="text-2xl font-extrabold leading-snug text-[#10266E] sm:text-3xl">Attendance</h3>
+                    <p class="mt-3 text-lg leading-relaxed text-[#64748B] sm:text-xl">Record and review daily attendance with clear records that feed directly into payroll.</p>
+                </div>
+                <div class="reveal reveal-up detail-feature-card p-7 sm:p-9" style="transition-delay:0.14s">
+                    <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-extrabold text-white shadow-lg" style="background:linear-gradient(135deg, #9308A7, #5514B7)">03</div>
+                    <h3 class="text-2xl font-extrabold leading-snug text-[#10266E] sm:text-3xl">Payroll</h3>
+                    <p class="mt-3 text-lg leading-relaxed text-[#64748B] sm:text-xl">Run salary calculations, deductions and payslips with accuracy and less manual effort.</p>
+                </div>
+                <div class="reveal reveal-up detail-feature-card p-7 sm:p-9" style="transition-delay:0.21s">
+                    <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-extrabold text-white shadow-lg" style="background:linear-gradient(135deg, #9308A7, #5514B7)">04</div>
+                    <h3 class="text-2xl font-extrabold leading-snug text-[#10266E] sm:text-3xl">Leave management</h3>
+                    <p class="mt-3 text-lg leading-relaxed text-[#64748B] sm:text-xl">Track leave balances, applications and approvals with a transparent process for everyone.</p>
+                </div>
+                <div class="reveal reveal-up detail-feature-card p-7 sm:p-9" style="transition-delay:0.28s">
+                    <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-extrabold text-white shadow-lg" style="background:linear-gradient(135deg, #9308A7, #5514B7)">05</div>
+                    <h3 class="text-2xl font-extrabold leading-snug text-[#10266E] sm:text-3xl">HR reports</h3>
+                    <p class="mt-3 text-lg leading-relaxed text-[#64748B] sm:text-xl">Get readable reports on headcount, attendance, leave and payroll for better decisions.</p>
+                </div>
+        </div>
+
+        <div class="reveal reveal-up detail-note mt-12 p-8 text-center sm:p-12">
+            <h3 class="text-2xl font-extrabold text-[#10266E] sm:text-3xl">Who It Is For</h3>
+            <p class="mx-auto mt-4 max-w-3xl text-xl leading-relaxed text-[#64748B] sm:text-2xl">Built for HR teams, people operations and organisations of every size.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= BIG CTA ================= -->
+<section class="subpage-dark py-16 text-white sm:py-20">
+    <div class="reveal reveal-up mx-auto max-w-4xl px-6 text-center">
+        <h2 class="text-4xl font-extrabold leading-tight sm:text-5xl">See HR Portal in Action</h2>
+        <p class="mx-auto mt-5 max-w-2xl text-xl leading-relaxed text-white/85 sm:text-2xl">Tell us about your business and we will walk you through how HR Portal fits your workflow.</p>
+        <a href="contact.html?product=HR%20Portal" class="mt-9 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#F67B0B] to-[#D92B9B] px-9 py-4 text-xl font-extrabold text-white shadow-2xl transition duration-300 hover:-translate-y-1 sm:text-2xl">
+            Book a Live Demo <span class="text-2xl">&rarr;</span>
+        </a>
+    </div>
+</section>
+
+<!-- ================= OTHER PRODUCTS ================= -->
+<section class="subpage-surface py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+        <h2 class="reveal reveal-up text-center text-3xl font-extrabold text-[#10266E] sm:text-4xl">Explore Our Other Products</h2>
+        <div class="reveal reveal-up mt-8 flex flex-wrap justify-center gap-4">
+
+            <a href="restrosoft.html" class="detail-chip group inline-flex items-center gap-3 rounded-full px-6 py-3 text-lg font-bold " style="--chip:#087BD9">
+                <span class="text-base font-extrabold opacity-70">01</span>
+                <span>Restrosoft</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </a>
+            <a href="unnati.html" class="detail-chip group inline-flex items-center gap-3 rounded-full px-6 py-3 text-lg font-bold " style="--chip:#9308A7">
+                <span class="text-base font-extrabold opacity-70">02</span>
+                <span>Unnati</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </a>
+            <a href="newbric.html" class="detail-chip group inline-flex items-center gap-3 rounded-full px-6 py-3 text-lg font-bold " style="--chip:#087BD9">
+                <span class="text-base font-extrabold opacity-70">03</span>
+                <span>Newbric</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </a>
+            <a href="salonsuite.html" class="detail-chip group inline-flex items-center gap-3 rounded-full px-6 py-3 text-lg font-bold " style="--chip:#D92B9B">
+                <span class="text-base font-extrabold opacity-70">04</span>
+                <span>Salonsuite</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </a>
+            <a href="medidesk.html" class="detail-chip group inline-flex items-center gap-3 rounded-full px-6 py-3 text-lg font-bold " style="--chip:#08C9E8">
+                <span class="text-base font-extrabold opacity-70">05</span>
+                <span>Medidesk</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </a>
+            <a href="hr-portal.html" class="detail-chip group inline-flex items-center gap-3 rounded-full px-6 py-3 text-lg font-bold detail-chip-active" style="--chip:#9308A7">
+                <span class="text-base font-extrabold opacity-70">06</span>
+                <span>HR Portal</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </a>
+        </div>
+        <div class="reveal reveal-up mt-10 text-center">
+            <a href="restrosoft.html" class="inline-flex items-center gap-3 text-xl font-extrabold text-[#087BD9] hover:text-[#9308A7] transition sm:text-2xl">
+                Next: Restrosoft <span>&rarr;</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="relative overflow-hidden bg-[#07132E] text-white">
+    <div class="absolute -top-32 -left-32 w-72 h-72 bg-blue-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-72 h-72 bg-purple-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 pt-10 pb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8">
+            <div>
+                <a href="../index.html" class="inline-block"><img src="../imgs/logo.jpg" alt="Aivensys Software Solutions" class="w-40 h-auto object-contain"></a>
+                <p class="flex items-start gap-2 text-gray-400 text-xs leading-6 mt-4 max-w-xs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"><path d="m12 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg>
+                    <span>Smart digital products and technology solutions that help businesses grow.</span>
+                </p>
+                <div class="flex items-center gap-2.5 mt-4">
+                    <a href="#" aria-label="Facebook" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-blue-600 hover:text-white transition-all duration-300"><svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7Z"/></svg></a>
+                    <a href="#" aria-label="Instagram" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-pink-600 hover:text-white transition-all duration-300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a>
+                    <a href="#" aria-label="LinkedIn" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-blue-700 hover:text-white transition-all duration-300"><svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1a3.6 3.6 0 0 1 3.2-1.8c3.4 0 4 2.2 4 5v6.7h-3.4v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v6H9V9Z"/></svg></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-base font-bold mb-4 flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 text-cyan-400"><path d="M10 13a5 5 0 0 0 7.1 0l2-2A5 5 0 0 0 12 3.9l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.2-1.2"/></svg> Quick Links</h3>
+                <div class="w-8 h-0.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 mt-2 mb-4"></div>
+                <ul class="space-y-2.5 text-xs text-gray-400">
+                    <li><a href="../index.html" class="hover:text-cyan-400 transition-all">&#8250; Home</a></li>
+                    <li><a href="about.html" class="hover:text-cyan-400 transition-all">&#8250; About</a></li>
+                    <li><a href="services.html" class="hover:text-cyan-400 transition-all">&#8250; Services</a></li>
+                    <li><a href="blogs.html" class="hover:text-cyan-400 transition-all">&#8250; Blogs</a></li>
+                    <li><a href="contact.html" class="hover:text-cyan-400 transition-all">&#8250; Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-base font-bold mb-4 flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 text-purple-400"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Our Services</h3>
+                <div class="w-8 h-0.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-500 mt-2 mb-4"></div>
+                <ul class="space-y-2.5 text-xs text-gray-400">
+                    <li><a href="services.html" class="flex items-center gap-2 hover:text-purple-400 transition-colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3 h-3 text-purple-400"><path d="m9 18 6-6-6-6"/></svg> App Development</a></li>
+                    <li><a href="services.html" class="flex items-center gap-2 hover:text-purple-400 transition-colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3 h-3 text-purple-400"><path d="m9 18 6-6-6-6"/></svg> Website Development</a></li>
+                    <li><a href="services.html" class="flex items-center gap-2 hover:text-purple-400 transition-colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3 h-3 text-purple-400"><path d="m9 18 6-6-6-6"/></svg> Software Development</a></li>
+                    <li><a href="services.html" class="flex items-center gap-2 hover:text-purple-400 transition-colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3 h-3 text-purple-400"><path d="m9 18 6-6-6-6"/></svg> Digital Marketing</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-base font-bold mb-4 flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 text-orange-400"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> Get In Touch</h3>
+                <div class="w-8 h-0.5 rounded-full bg-gradient-to-r from-orange-400 to-yellow-400 mt-2 mb-4"></div>
+                <div class="flex items-start gap-2.5 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+                    <div><p class="text-[11px] text-gray-500 mb-0.5">Email Us</p><a href="mailto:hello@aivensys.com" class="text-xs text-gray-300 hover:text-cyan-400 transition-colors">hello@aivensys.com</a></div>
+                </div>
+                <div class="flex items-center gap-2.5 mb-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></div>
+                    <a href="tel:+919720299864" class="text-xs text-gray-300 hover:text-cyan-400 transition-colors">+91 97202 99864</a>
+                </div>
+                <div class="flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400 shrink-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+                    <div><p class="text-[11px] text-gray-500 mb-0.5">Our Service Locations</p><p class="text-xs text-gray-300">Agra, Delhi & Noida</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 pt-5">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="flex items-center gap-2 text-gray-500 text-[11px] text-center md:text-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3.5 h-3.5 text-cyan-400 shrink-0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <span>&copy; <span id="year"></span> <span class="text-gray-300 font-semibold">Aivensys Software Solutions.</span> All Rights Reserved.</span>
+                </p>
+                <div class="flex items-center gap-5 text-[11px] text-gray-500">
+                    <a href="#" class="hover:text-cyan-400 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-cyan-400 transition-colors">Terms &amp; Conditions</a>
+                </div>
+                <a href="../index.html" aria-label="Back to top" class="w-9 h-9 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-cyan-400 hover:bg-cyan-500 hover:text-white transition-all duration-300">&uarr;</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/919720299864" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-[#1EBE57]">
+    <svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.4 0 .01 5.39.01 12.04c0 2.12.56 4.19 1.61 6.01L0 24l6.1-1.6a11.9 11.9 0 0 0 5.95 1.52h.01c6.65 0 12.04-5.4 12.04-12.05 0-3.22-1.25-6.25-3.52-8.52Zm-8.47 18.1h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.78.99 1.01-3.69-.24-.38a9.88 9.88 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.9a9.86 9.86 0 0 1 2.9 7.01c0 5.46-4.44 9.9-9.9 9.9Zm5.44-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+</a>
+
+</body>
+</html>

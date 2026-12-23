@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs & Insights | Aivensys</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: '#0E246E', cyan: '#108AD9', orange: '#F67B0B', purple: '#9308A7' },
+                    fontFamily: { sans: ['DM Sans', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("aivensys-theme") === "dark") {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <script src="../script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+    <style>
+/* Blogs page unique styling */
+.blogs-hero {
+    background:
+        radial-gradient(circle at 14% 16%, rgba(147, 8, 167, .12), transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(16, 138, 217, .14), transparent 42%),
+        linear-gradient(135deg, #FFF4FB 0%, #FFFFFF 48%, #F2FAFF 100%);
+}
+.blog-tile {
+    animation: blogFloat 5s ease-in-out infinite;
+}
+@keyframes blogFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.blog-illustration::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 36px;
+    border: 1px dashed rgba(147, 8, 167, .22);
+    pointer-events: none;
+}
+.featured-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #087BD9, #9308A7, #F67B0B);
+}
+.featured-art {
+    background: linear-gradient(135deg, #087BD9 0%, #9308A7 60%, #F67B0B 100%);
+}
+.blog-card-art {
+    background: linear-gradient(135deg, var(--bc), var(--bc2));
+}
+.blog-card-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.18) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform .7s ease;
+}
+.blog-card:hover .blog-card-art::before { transform: translateX(100%); }
+.filter-btn.active-filter {
+    background: linear-gradient(135deg, #087BD9, #9308A7) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 8px 20px rgba(8, 123, 217, .25);
+}
+.dark .blogs-hero {
+    background:
+        radial-gradient(circle at 14% 16%, rgba(147, 8, 167, .2), transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(16, 138, 217, .2), transparent 42%),
+        linear-gradient(135deg, #140F36 0%, #0A1734 50%, #07122B 100%) !important;
+}
+.dark .blog-illustration,
+.dark .subpage-surface-2 .blog-card,
+.dark .featured-card {
+    background-color: #101E40 !important;
+    border-color: rgba(120, 165, 255, .16) !important;
+}
+.dark .blog-illustration [class*="bg-[#F8FAFF]"] { background-color: #162753 !important; }
+.dark .blog-card-art [class*="bg-white/95"],
+.dark .blog-illustration [class*="bg-white"],
+.dark .featured-art [class*="bg-white/95"] { background-color: rgba(255, 255, 255, .95) !important; }
+.dark #articleModal .dark\:!bg-\[\#111F42\] { background-color: #111F42 !important; }
+
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../imgs/favicon.svg">
+    <link rel="apple-touch-icon" href="../imgs/favicon.svg">
+</head>
+<body class="bg-white text-navy">
+
+<!-- ================= TOP BAR ================= -->
+<div class="bg-gradient-to-r from-[#0E246E] via-[#5514B7] to-[#087BD9] text-white/85 text-xs">
+    <div class="max-w-7xl mx-auto px-5 flex items-center gap-4 h-9">
+        <div class="flex items-center gap-4 shrink-0">
+            <a href="tel:+919720299864" class="flex items-center gap-1.5 hover:text-white transition-colors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5 text-[#F67B0B]"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+                <span class="hidden sm:inline">+91 97202 99864</span>
+            </a>
+            <a href="mailto:hello@aivensys.com" class="hidden md:flex items-center gap-1.5 hover:text-white transition-colors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5 text-[#F67B0B]"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <span>hello@aivensys.com</span>
+            </a>
+        </div>
+        <div class="relative flex-1 overflow-hidden whitespace-nowrap">
+            <div class="marquee-track">
+                <span class="shrink-0 px-6 tracking-wide">AIVENSYS SOFTWARE SOLUTIONS &#10022; App Development &#10022; Website Development &#10022; Software Development &#10022; Digital Marketing &#10022;</span>
+                <span class="shrink-0 px-6 tracking-wide">AIVENSYS SOFTWARE SOLUTIONS &#10022; App Development &#10022; Website Development &#10022; Software Development &#10022; Digital Marketing &#10022;</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 pl-3 border-l border-white/20">
+            <a href="#" aria-label="Facebook" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#F67B0B] hover:text-white transition-colors"><svg viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7Z"/></svg></a>
+            <a href="#" aria-label="Instagram" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#F67B0B] hover:text-white transition-colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="LinkedIn" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#F67B0B] hover:text-white transition-colors"><svg viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5"><path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1a3.6 3.6 0 0 1 3.2-1.8c3.4 0 4 2.2 4 5v6.7h-3.4v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v6H9V9Z"/></svg></a>
+        </div>
+    </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="sticky top-0 z-50 bg-white shadow-sm">
+    <nav class="max-w-7xl mx-auto px-5 py-2.5 flex justify-between items-center">
+        <a href="../index.html"><img src="../imgs/logo.jpg" alt="Aivensys Logo" class="w-40 h-auto"></a>
+
+        <div class="hidden md:flex items-center gap-7 font-semibold text-[13px]">
+            <a href="../index.html" class="nav-link hover:text-cyan">Home</a>
+
+            <a href="about.html" class="nav-link hover:text-cyan">About</a>
+
+            <a href="services.html" class="nav-link hover:text-cyan">Services</a>
+
+            <a href="blogs.html" class="nav-link active hover:text-cyan">Blogs</a>
+
+            <a href="contact.html" class="nav-link hover:text-cyan">Contact Us</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-3">
+
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch light or dark mode" aria-pressed="false" title="Light / Dark Mode">
+                <span class="theme-toggle-track">
+                    <span class="theme-toggle-knob"></span>
+                    <span class="theme-icon sun" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    </span>
+                    <span class="theme-icon moon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                    </span>
+                </span>
+            </button>
+            <a href="contact.html" class="nav-cta bg-navy text-white px-5 py-2.5 rounded-full text-sm hover:bg-cyan transition">Let&apos;s Talk &rarr;</a>
+        </div>
+
+        <div class="flex items-center gap-3 md:hidden">
+
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch light or dark mode" aria-pressed="false" title="Light / Dark Mode">
+                <span class="theme-toggle-track">
+                    <span class="theme-toggle-knob"></span>
+                    <span class="theme-icon sun" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    </span>
+                    <span class="theme-icon moon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                    </span>
+                </span>
+            </button>
+            <button id="menuBtn" class="text-xl" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU (side drawer) -->
+    <div id="menuOverlay" class="mobile-drawer-overlay md:hidden" aria-hidden="true"></div>
+    <aside id="mobileMenu" class="mobile-drawer md:hidden" aria-label="Mobile navigation">
+        <div class="mobile-drawer-head">
+            <a href="../index.html" class="inline-flex items-center gap-2">
+                <img src="../imgs/logo.jpg" alt="Aivensys Logo" class="h-9 w-auto">
+            </a>
+            <button id="menuClose" class="mobile-drawer-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="flex flex-col">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="blogs.html" class="nav-link active">Blogs</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        </nav>
+        <a href="contact.html" class="mobile-drawer-cta nav-cta bg-navy text-white px-5 py-3 rounded-full text-sm font-semibold hover:bg-cyan transition">Let&apos;s Talk &rarr;</a>
+    </aside>
+
+</header>
+
+<!-- ================= BLOGS HERO ================= -->
+<section class="blogs-hero relative overflow-hidden py-16 lg:py-20">
+    <div class="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-[#9308A7]/10 blur-[90px]"></div>
+    <div class="pointer-events-none absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-[#08C9E8]/10 blur-[90px]"></div>
+
+    <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[1.1fr_.9fr]">
+        <div class="reveal reveal-left">
+            <div class="mb-5 inline-flex items-center gap-3 rounded-full border border-[#9308A7]/15 bg-white px-5 py-2 shadow-sm">
+                <span class="h-2 w-2 animate-pulse rounded-full bg-[#D92B9B]"></span>
+                <span class="text-xs font-extrabold tracking-[3px] text-[#9308A7]">AIVENSYS JOURNAL</span>
+            </div>
+            <h1 class="text-4xl font-extrabold leading-[1.12] tracking-tight text-[#10266E] sm:text-5xl lg:text-6xl">
+                Ideas, Notes &amp;
+                <span class="block gradient-text">Field Lessons.</span>
+            </h1>
+            <p class="mt-5 max-w-xl text-sm leading-8 text-[#64748B] sm:text-base">
+                Practical thinking from our designers, engineers and growth strategists — on building products that people love and businesses can rely on.
+            </p>
+            <div class="mt-7 flex flex-wrap items-center gap-4 text-xs font-bold text-[#64748B]">
+                <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-[#087BD9]"></span> 40+ Articles</span>
+                <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-[#9308A7]"></span> 4 Topics</span>
+                <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-[#F67B0B]"></span> Written by Practitioners</span>
+            </div>
+        </div>
+
+        <div class="reveal reveal-right">
+            <div class="blog-illustration relative mx-auto max-w-md rounded-[30px] border border-white/70 bg-white p-6 shadow-[0_24px_60px_rgba(14,36,110,0.12)]">
+                <div class="flex items-center gap-2 border-b border-[#10266E]/10 pb-4">
+                    <span class="h-3 w-3 rounded-full bg-[#F67B0B]"></span>
+                    <span class="h-3 w-3 rounded-full bg-[#9308A7]"></span>
+                    <span class="h-3 w-3 rounded-full bg-[#08C9E8]"></span>
+                    <span class="ml-2 text-[10px] font-bold tracking-widest text-[#64748B]">LATEST ISSUE</span>
+                </div>
+                <div class="mt-5 grid grid-cols-3 gap-3">
+                    <div class="blog-tile rounded-2xl bg-gradient-to-br from-[#087BD9] to-[#08C9E8] p-4 text-white">
+                        <p class="text-[9px] font-extrabold opacity-80">DESIGN</p>
+                        <p class="mt-4 text-sm font-black">UX</p>
+                        <div class="mt-3 h-1.5 w-8 rounded-full bg-white/70"></div>
+                    </div>
+                    <div class="blog-tile rounded-2xl bg-gradient-to-br from-[#9308A7] to-[#D92B9B] p-4 text-white" style="animation-delay:-1.4s">
+                        <p class="text-[9px] font-extrabold opacity-80">ENGINEERING</p>
+                        <p class="mt-4 text-sm font-black">SCALE</p>
+                        <div class="mt-3 h-1.5 w-8 rounded-full bg-white/70"></div>
+                    </div>
+                    <div class="blog-tile rounded-2xl bg-gradient-to-br from-[#F67B0B] to-[#FFC400] p-4 text-white" style="animation-delay:-2.8s">
+                        <p class="text-[9px] font-extrabold opacity-80">GROWTH</p>
+                        <p class="mt-4 text-sm font-black">ROI</p>
+                        <div class="mt-3 h-1.5 w-8 rounded-full bg-white/70"></div>
+                    </div>
+                </div>
+                <div class="mt-5 space-y-2.5">
+                    <div class="flex items-center gap-3 rounded-xl bg-[#F8FAFF] p-3">
+                        <span class="h-8 w-8 shrink-0 rounded-lg bg-[#087BD9]/12"></span>
+                        <div class="flex-1"><div class="h-2 w-3/4 rounded bg-[#10266E]/20"></div><div class="mt-1.5 h-1.5 w-1/2 rounded bg-[#10266E]/10"></div></div>
+                    </div>
+                    <div class="flex items-center gap-3 rounded-xl bg-[#F8FAFF] p-3">
+                        <span class="h-8 w-8 shrink-0 rounded-lg bg-[#9308A7]/12"></span>
+                        <div class="flex-1"><div class="h-2 w-2/3 rounded bg-[#10266E]/20"></div><div class="mt-1.5 h-1.5 w-2/5 rounded bg-[#10266E]/10"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FEATURED STORY ================= -->
+<section class="subpage-surface-2 py-16">
+    <div class="mx-auto max-w-7xl px-6">
+        <div class="reveal reveal-up mb-6 flex items-center gap-3">
+            <span class="text-[11px] font-black tracking-[3px] text-[#F67B0B]">EDITOR'S PICK</span>
+            <span class="h-px flex-1 bg-gradient-to-r from-[#F67B0B]/40 to-transparent"></span>
+        </div>
+
+        <article class="featured-card subpage-surface relative grid overflow-hidden rounded-[30px] border border-[#087BD9]/15 shadow-[0_20px_55px_rgba(14,36,110,0.09)] lg:grid-cols-[1.05fr_.95fr]">
+            <div class="featured-art relative flex min-h-[280px] items-center justify-center overflow-hidden p-8">
+                <!-- Blog featured image: replace file in imgs/ to change -->
+                <img src="../imgs/blog1.jpg" alt="Featured blog - Aivensys" class="absolute inset-0 h-full w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0E246E]/80 via-[#0E246E]/35 to-[#0E246E]/10"></div>
+                <div class="relative z-10 w-full max-w-sm rounded-2xl border border-white/30 bg-white/95 p-5 shadow-2xl backdrop-blur">
+                    <div class="flex items-center justify-between">
+                        <span class="rounded-full bg-[#087BD9]/10 px-3 py-1 text-[9px] font-black tracking-widest text-[#087BD9]">PRODUCT STRATEGY</span>
+                        <span class="text-[10px] font-bold text-[#64748B]">9 MIN READ</span>
+                    </div>
+                    <p class="mt-4 text-lg font-black leading-snug text-[#10266E]">Build Less. Solve More.</p>
+                    <div class="mt-4 space-y-2">
+                        <div class="flex items-center gap-2 rounded-lg bg-[#087BD9]/8 p-2.5"><span class="h-5 w-5 rounded-md bg-[#087BD9]"></span><div class="h-2 flex-1 rounded bg-[#10266E]/20"></div></div>
+                        <div class="flex items-center gap-2 rounded-lg bg-[#9308A7]/8 p-2.5"><span class="h-5 w-5 rounded-md bg-[#9308A7]"></span><div class="h-2 w-3/4 rounded bg-[#10266E]/20"></div></div>
+                        <div class="flex items-center gap-2 rounded-lg bg-[#F67B0B]/8 p-2.5"><span class="h-5 w-5 rounded-md bg-[#F67B0B]"></span><div class="h-2 w-2/3 rounded bg-[#10266E]/20"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col justify-center p-8 sm:p-10">
+                <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold text-[#64748B]">
+                    <span class="rounded-full bg-[#087BD9]/10 px-3 py-1 text-[#087BD9]">Product Strategy</span>
+                    <span>Dec 2026</span><span>&bull;</span><span>9 min read</span>
+                </div>
+                <h2 class="mt-4 text-2xl font-extrabold leading-tight text-[#10266E] sm:text-3xl">Why the Best Software Starts With Subtraction, Not Features</h2>
+                <p class="mt-4 text-sm leading-7 text-[#64748B]">Most products don't fail because they lack features — they fail because they carry too many. Here's how we use constraint-led discovery to cut noise, sharpen the core workflow and ship tools teams actually adopt.</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#087BD9] to-[#9308A7] text-sm font-black text-white">AS</div>
+                    <div><p class="text-xs font-extrabold text-[#10266E]">Aivensys Product Team</p><p class="text-[11px] text-[#64748B]">Strategy &amp; Design</p></div>
+                </div>
+                <button type="button" class="article-open mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-[#087BD9] to-[#9308A7] px-6 py-3 text-xs font-extrabold text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-1"
+                    data-title="Why the Best Software Starts With Subtraction, Not Features"
+                    data-category="Product Strategy"
+                    data-date="Dec 2026"
+                    data-read="9 min read"
+                    data-summary="Most products don't fail because they lack features — they fail because they carry too many. We break down constraint-led discovery, core workflow mapping and the discipline of saying no to features that don't earn their place."
+                    data-points="Map the single job your product must do exceptionally well.|Watch real users before writing a single specification.|Measure adoption of the core flow, not total feature count.|Release small, learn quickly, and remove what creates friction.">
+                    Read the Article <span>&rarr;</span>
+                </button>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- ================= CATEGORY FILTER & ARTICLE GRID ================= -->
+<section class="subpage-surface py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-6">
+        <div class="reveal reveal-up flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+                <span class="inline-flex items-center gap-2 rounded-full border border-[#9308A7]/20 bg-[#9308A7]/5 px-4 py-1.5 text-[11px] font-extrabold tracking-[3px] text-[#9308A7]">LATEST READS</span>
+                <h2 class="mt-4 text-3xl font-extrabold text-[#10266E] sm:text-4xl">Explore by <span class="gradient-text">Topic</span></h2>
+            </div>
+            <div class="blog-filters flex flex-wrap gap-2">
+                <button type="button" data-filter="all" class="filter-btn rounded-full bg-[#0E246E] px-4 py-2 text-xs font-extrabold text-white transition">All</button>
+                <button type="button" data-filter="design" class="filter-btn rounded-full border border-[#087BD9]/20 bg-white px-4 py-2 text-xs font-extrabold text-[#087BD9] transition hover:bg-[#087BD9]/10">Design &amp; UX</button>
+                <button type="button" data-filter="engineering" class="filter-btn rounded-full border border-[#9308A7]/20 bg-white px-4 py-2 text-xs font-extrabold text-[#9308A7] transition hover:bg-[#9308A7]/10">Engineering</button>
+                <button type="button" data-filter="growth" class="filter-btn rounded-full border border-[#F67B0B]/20 bg-white px-4 py-2 text-xs font-extrabold text-[#E75B10] transition hover:bg-[#F67B0B]/10">Growth</button>
+                <button type="button" data-filter="business" class="filter-btn rounded-full border border-[#0E8F8F]/20 bg-white px-4 py-2 text-xs font-extrabold text-[#0E8F8F] transition hover:bg-[#0E8F8F]/10">Business</button>
+            </div>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="blogGrid">
+
+            <article class="blog-card reveal reveal-up subpage-surface-2 group overflow-hidden rounded-[26px] border border-[#087BD9]/12 shadow-[0_12px_36px_rgba(16,38,110,0.07)] transition duration-300 hover:-translate-y-2" data-category="design" style="--bc:#087BD9; --bc2:#08C9E8">
+                <div class="blog-card-art relative h-48 overflow-hidden">
+                    <!-- Blog image: replace file in imgs/ to change (blog1.jpg) -->
+                    <img src="../imgs/blog1.jpg" alt="Design & UX blog - Aivensys" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0E246E]/65 via-[#0E246E]/10 to-transparent"></div>
+                    <span class="absolute bottom-3 left-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black text-[#087BD9]">DESIGN &amp; UX</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-[11px] font-semibold text-[#64748B]"><span>18 Dec 2026</span><span>&bull;</span><span>6 min read</span></div>
+                    <h3 class="mt-3 text-lg font-extrabold leading-snug text-[#10266E] group-hover:text-[#087BD9] transition">The 3-Second Rule: Designing Screens Users Understand Instantly</h3>
+                    <p class="mt-2 line-clamp-2 text-xs leading-6 text-[#64748B]">Small visual decisions decide whether someone feels confident or lost. A practical checklist for clearer interfaces.</p>
+                    <button type="button" class="article-open mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-[#087BD9] transition group-hover:gap-3"
+                        data-title="The 3-Second Rule: Designing Screens Users Understand Instantly"
+                        data-category="Design &amp; UX"
+                        data-date="18 Dec 2026"
+                        data-read="6 min read"
+                        data-summary="Small visual decisions decide whether someone feels confident or lost. A practical checklist for hierarchy, contrast and action clarity in everyday product screens."
+                        data-points="Lead with one clear headline that states the outcome, not the feature.|Group related actions and give the primary action unmistakable weight.|Use familiar patterns before inventing new ones.|Test with five real users — you'll spot more than any audit.">
+                        Read More &rarr;
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card reveal reveal-up subpage-surface-2 group overflow-hidden rounded-[26px] border border-[#9308A7]/12 shadow-[0_12px_36px_rgba(16,38,110,0.07)] transition duration-300 hover:-translate-y-2" data-category="engineering" style="transition-delay:.08s; --bc:#9308A7; --bc2:#D92B9B">
+                <div class="blog-card-art relative h-48 overflow-hidden">
+                    <!-- Blog image: replace file in imgs/ to change (blog2.jpg) -->
+                    <img src="../imgs/blog2.jpg" alt="Engineering blog - Aivensys" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0E246E]/65 via-[#0E246E]/10 to-transparent"></div>
+                    <span class="absolute bottom-3 left-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black text-[#9308A7]">ENGINEERING</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-[11px] font-semibold text-[#64748B]"><span>11 Dec 2026</span><span>&bull;</span><span>8 min read</span></div>
+                    <h3 class="mt-3 text-lg font-extrabold leading-snug text-[#10266E] group-hover:text-[#9308A7] transition">Designing APIs That Don't Break When Your Business Grows</h3>
+                    <p class="mt-2 line-clamp-2 text-xs leading-6 text-[#64748B]">Versioning, predictable responses and observability — the quiet habits that save months of rework later.</p>
+                    <button type="button" class="article-open mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-[#9308A7] transition group-hover:gap-3"
+                        data-title="Designing APIs That Don't Break When Your Business Grows"
+                        data-category="Engineering"
+                        data-date="11 Dec 2026"
+                        data-read="8 min read"
+                        data-summary="Versioning, predictable responses and observability — the quiet engineering habits that keep integrations stable as your product and partner ecosystem expand."
+                        data-points="Keep resource names consistent and responses predictable across endpoints.|Version early so mobile clients and partners can upgrade on their schedule.|Log request context and latency before users report a problem.|Document edge cases as carefully as the happy path.">
+                        Read More &rarr;
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card reveal reveal-up subpage-surface-2 group overflow-hidden rounded-[26px] border border-[#F67B0B]/12 shadow-[0_12px_36px_rgba(16,38,110,0.07)] transition duration-300 hover:-translate-y-2" data-category="growth" style="transition-delay:.16s; --bc:#F67B0B; --bc2:#FFC400">
+                <div class="blog-card-art relative h-48 overflow-hidden">
+                    <!-- Blog image: replace file in imgs/ to change (blog3.jpg) -->
+                    <img src="../imgs/blog3.jpg" alt="Growth blog - Aivensys" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0E246E]/65 via-[#0E246E]/10 to-transparent"></div>
+                    <span class="absolute bottom-3 left-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black text-[#E75B10]">GROWTH</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-[11px] font-semibold text-[#64748B]"><span>03 Dec 2026</span><span>&bull;</span><span>5 min read</span></div>
+                    <h3 class="mt-3 text-lg font-extrabold leading-snug text-[#10266E] group-hover:text-[#E75B10] transition">Stop Chasing Traffic: Fix the Middle of Your Funnel First</h3>
+                    <p class="mt-2 line-clamp-2 text-xs leading-6 text-[#64748B]">Why improving the visit-to-enquiry journey often beats doubling your ad budget.</p>
+                    <button type="button" class="article-open mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-[#E75B10] transition group-hover:gap-3"
+                        data-title="Stop Chasing Traffic: Fix the Middle of Your Funnel First"
+                        data-category="Growth"
+                        data-date="03 Dec 2026"
+                        data-read="5 min read"
+                        data-summary="Why improving the visit-to-enquiry journey often beats doubling your ad budget — and the four leaks we check before recommending more spend."
+                        data-points="Measure drop-off between each step, not just overall conversion rate.|Match landing page message to the exact ad promise.|Shorten forms to the fields you truly need to qualify a lead.|Follow up within minutes while intent is still warm.">
+                        Read More &rarr;
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card reveal reveal-up subpage-surface-2 group overflow-hidden rounded-[26px] border border-[#0E8F8F]/12 shadow-[0_12px_36px_rgba(16,38,110,0.07)] transition duration-300 hover:-translate-y-2" data-category="business" style="--bc:#0E8F8F; --bc2:#08C9E8">
+                <div class="blog-card-art relative h-48 overflow-hidden">
+                    <!-- Blog image: replace file in imgs/ to change (blog4.jpg) -->
+                    <img src="../imgs/blog4.jpg" alt="Business systems blog - Aivensys" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0E246E]/65 via-[#0E246E]/10 to-transparent"></div>
+                    <span class="absolute bottom-3 left-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black text-[#0E8F8F]">BUSINESS</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-[11px] font-semibold text-[#64748B]"><span>25 Nov 2026</span><span>&bull;</span><span>7 min read</span></div>
+                    <h3 class="mt-3 text-lg font-extrabold leading-snug text-[#10266E] group-hover:text-[#0E8F8F] transition">Custom Software vs SaaS: A Simple Decision Framework</h3>
+                    <p class="mt-2 line-clamp-2 text-xs leading-6 text-[#64748B]">When off-the-shelf tools are enough, and when a tailored system becomes your competitive edge.</p>
+                    <button type="button" class="article-open mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-[#0E8F8F] transition group-hover:gap-3"
+                        data-title="Custom Software vs SaaS: A Simple Decision Framework"
+                        data-category="Business"
+                        data-date="25 Nov 2026"
+                        data-read="7 min read"
+                        data-summary="When off-the-shelf tools are enough, and when a tailored system becomes your competitive edge — four questions to decide with confidence."
+                        data-points="If your workflow is identical to your competitors', start with SaaS.|If your process is your differentiator, custom software protects it.|Count integration work and per-seat costs over three years, not month one.|Choose a partner who can evolve the system alongside your team.">
+                        Read More &rarr;
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card reveal reveal-up subpage-surface-2 group overflow-hidden rounded-[26px] border border-[#5514B7]/12 shadow-[0_12px_36px_rgba(16,38,110,0.07)] transition duration-300 hover:-translate-y-2" data-category="design" style="transition-delay:.08s; --bc:#5514B7; --bc2:#D92B9B">
+                <div class="blog-card-art relative h-48 overflow-hidden">
+                    <!-- Blog image: replace file in imgs/ to change (blog5.jpg) -->
+                    <img src="../imgs/blog5.jpg" alt="Mobile & web blog - Aivensys" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0E246E]/65 via-[#0E246E]/10 to-transparent"></div>
+                    <span class="absolute bottom-3 left-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black text-[#5514B7]">DESIGN &amp; UX</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-[11px] font-semibold text-[#64748B]"><span>14 Nov 2026</span><span>&bull;</span><span>6 min read</span></div>
+                    <h3 class="mt-3 text-lg font-extrabold leading-snug text-[#10266E] group-hover:text-[#5514B7] transition">Micro-Interactions That Make a Product Feel Premium</h3>
+                    <p class="mt-2 line-clamp-2 text-xs leading-6 text-[#64748B]">Feedback, timing and restraint — how tiny motion cues build trust without slowing anyone down.</p>
+                    <button type="button" class="article-open mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-[#5514B7] transition group-hover:gap-3"
+                        data-title="Micro-Interactions That Make a Product Feel Premium"
+                        data-category="Design &amp; UX"
+                        data-date="14 Nov 2026"
+                        data-read="6 min read"
+                        data-summary="Feedback, timing and restraint — how tiny motion cues confirm actions, guide attention and make a product feel considered without slowing anyone down."
+                        data-points="Every state change deserves a clear, immediate response.|Keep transitions under 300ms for everyday actions.|Use motion to explain cause and effect, never as decoration.|Respect reduced-motion preferences for accessibility.">
+                        Read More &rarr;
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card reveal reveal-up subpage-surface-2 group overflow-hidden rounded-[26px] border border-[#D92B9B]/12 shadow-[0_12px_36px_rgba(16,38,110,0.07)] transition duration-300 hover:-translate-y-2" data-category="engineering" style="transition-delay:.16s; --bc:#D92B9B; --bc2:#F67B0B">
+                <div class="blog-card-art relative h-48 overflow-hidden">
+                    <!-- Blog image: replace file in imgs/ to change (blog6.jpg) -->
+                    <img src="../imgs/blog6.jpg" alt="Automation blog - Aivensys" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0E246E]/65 via-[#0E246E]/10 to-transparent"></div>
+                    <span class="absolute bottom-3 left-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black text-[#D92B9B]">ENGINEERING</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-[11px] font-semibold text-[#64748B]"><span>02 Nov 2026</span><span>&bull;</span><span>7 min read</span></div>
+                    <h3 class="mt-3 text-lg font-extrabold leading-snug text-[#10266E] group-hover:text-[#D92B9B] transition">Mobile Performance: The 5 Checks We Run Before Every Launch</h3>
+                    <p class="mt-2 line-clamp-2 text-xs leading-6 text-[#64748B]">From image weight to cold-start time, a repeatable checklist for apps that feel instant on real devices.</p>
+                    <button type="button" class="article-open mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-[#D92B9B] transition group-hover:gap-3"
+                        data-title="Mobile Performance: The 5 Checks We Run Before Every Launch"
+                        data-category="Engineering"
+                        data-date="02 Nov 2026"
+                        data-read="7 min read"
+                        data-summary="From image weight to cold-start time, a repeatable checklist for apps that feel instant on real devices instead of only on flagship hardware."
+                        data-points="Test on a mid-range device with a throttled network, not just your laptop emulator.|Compress and size images for the exact container they render in.|Defer non-critical work until after the first meaningful screen.|Track crash rate and slow screens with lightweight monitoring.">
+                        Read More &rarr;
+                    </button>
+                </div>
+            </article>
+
+        </div>
+        <p id="emptyFilter" class="mt-8 hidden text-center text-sm font-semibold text-[#64748B]">No articles in this category yet.</p>
+    </div>
+</section>
+
+<!-- ================= NEWSLETTER STRIP ================= -->
+<section class="subpage-surface-2 pb-16">
+    <div class="mx-auto max-w-7xl px-6">
+        <div class="reveal reveal-up relative overflow-hidden rounded-[30px] bg-gradient-to-r from-[#0E246E] via-[#5514B7] to-[#087BD9] px-8 py-12 text-white shadow-[0_22px_55px_rgba(14,36,110,0.24)] sm:px-12">
+            <div class="pointer-events-none absolute -left-16 -top-16 h-52 w-52 rounded-full bg-[#08C9E8]/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-16 -right-16 h-52 w-52 rounded-full bg-[#F67B0B]/20 blur-3xl"></div>
+            <div class="relative grid items-center gap-7 lg:grid-cols-[1.1fr_.9fr]">
+                <div>
+                    <p class="text-[11px] font-extrabold tracking-[3px] text-[#08C9E8]">THE AIVENSYS DISPATCH</p>
+                    <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">One useful idea, every two weeks.</h2>
+                    <p class="mt-2 max-w-lg text-sm text-blue-100">No fluff, no spam — just practical notes on product, engineering and growth from our team.</p>
+                </div>
+                <form id="newsletterForm" class="flex flex-col gap-3 sm:flex-row">
+                    <input id="newsletterEmail" type="email" required placeholder="Enter your email address" aria-label="Email address" class="w-full flex-1 rounded-full border border-white/25 bg-white/10 px-5 py-3.5 text-sm text-white placeholder-blue-200 outline-none transition focus:border-[#08C9E8] focus:bg-white/15">
+                    <button type="submit" class="shrink-0 rounded-full bg-[#F67B0B] px-7 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#FF942E]">Subscribe &rarr;</button>
+                </form>
+            </div>
+            <p id="newsletterMsg" class="relative mt-4 hidden text-xs font-bold text-[#08C9E8]"></p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ARTICLE READER MODAL ================= -->
+<div id="articleModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-[#07132E]/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-[28px] bg-white p-7 text-navy shadow-2xl sm:p-10 dark:!bg-[#111F42] dark:!text-[#E8F0FF]">
+        <button type="button" id="closeArticle" aria-label="Close article" class="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#F8FAFF] text-lg font-bold text-[#10266E] transition hover:bg-[#087BD9] hover:text-white dark:!bg-[#1B2E59] dark:!text-white">&times;</button>
+        <span id="modalCat" class="inline-block rounded-full bg-[#087BD9]/10 px-3 py-1 text-[10px] font-black tracking-widest text-[#087BD9]"></span>
+        <h3 id="modalTitle" class="mt-4 pr-8 text-2xl font-extrabold leading-tight sm:text-3xl"></h3>
+        <p id="modalMeta" class="mt-2 text-xs font-semibold text-[#64748B] dark:!text-[#AABBD9]"></p>
+        <div class="my-6 h-1 w-20 rounded-full bg-gradient-to-r from-[#087BD9] to-[#F67B0B]"></div>
+        <p id="modalSummary" class="text-sm leading-7 text-[#52617B] dark:!text-[#BACAE6]"></p>
+        <h4 class="mt-7 text-base font-extrabold">Key Takeaways</h4>
+        <ul id="modalPoints" class="mt-3 space-y-3"></ul>
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#10266E]/10 pt-6 dark:!border-white/10">
+            <p class="text-xs font-semibold text-[#64748B] dark:!text-[#AABBD9]">Want to put these ideas to work?</p>
+            <a href="contact.html" class="rounded-full bg-gradient-to-r from-[#087BD9] to-[#9308A7] px-6 py-2.5 text-xs font-extrabold text-white">Talk to Us &rarr;</a>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    // Category filters
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.blog-card');
+    const empty = document.getElementById('emptyFilter');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+            buttons.forEach(b => b.classList.remove('active-filter'));
+            btn.classList.add('active-filter');
+            let visible = 0;
+            cards.forEach(card => {
+                const match = filter === 'all' || card.dataset.category === filter;
+                card.classList.toggle('hidden', !match);
+                if (match) visible++;
+            });
+            if (empty) empty.classList.toggle('hidden', visible > 0);
+        });
+    });
+
+    // Article reader modal
+    const modal = document.getElementById('articleModal');
+    const closeBtn = document.getElementById('closeArticle');
+    const catEl = document.getElementById('modalCat');
+    const titleEl = document.getElementById('modalTitle');
+    const metaEl = document.getElementById('modalMeta');
+    const summaryEl = document.getElementById('modalSummary');
+    const pointsEl = document.getElementById('modalPoints');
+
+    function openArticle(btn) {
+        if (!modal) return;
+        catEl.textContent = btn.dataset.category || '';
+        titleEl.textContent = btn.dataset.title || '';
+        metaEl.textContent = [btn.dataset.date, btn.dataset.read].filter(Boolean).join('  •  ');
+        summaryEl.textContent = btn.dataset.summary || '';
+        pointsEl.innerHTML = '';
+        (btn.dataset.points || '').split('|').filter(Boolean).forEach(point => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5 text-sm leading-6 text-[#52617B] dark:!text-[#BACAE6]';
+            li.innerHTML = '<span class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#087BD9]/12 text-[10px] font-black text-[#087BD9]">✓</span><span></span>';
+            li.lastElementChild.textContent = point;
+            pointsEl.appendChild(li);
+        });
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeArticle() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.article-open').forEach(btn => btn.addEventListener('click', () => openArticle(btn)));
+    if (closeBtn) closeBtn.addEventListener('click', closeArticle);
+    if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeArticle(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeArticle(); });
+
+    // Newsletter form
+    const form = document.getElementById('newsletterForm');
+    const msg = document.getElementById('newsletterMsg');
+    if (form) {
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const email = document.getElementById('newsletterEmail');
+            if (!email.value.trim() || !email.checkValidity()) {
+                msg.textContent = 'Please enter a valid email address.';
+                msg.classList.remove('hidden');
+                email.focus();
+                return;
+            }
+            msg.textContent = 'Subscribed! Look out for our next dispatch.';
+            msg.classList.remove('hidden');
+            form.reset();
+        });
+    }
+})();
+</script>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="relative overflow-hidden bg-[#07132E] text-white">
+    <div class="absolute -top-32 -left-32 w-72 h-72 bg-blue-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-72 h-72 bg-purple-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 pt-10 pb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8">
+            <div>
+                <a href="../index.html" class="inline-block"><img src="../imgs/logo.jpg" alt="Aivensys Software Solutions" class="w-40 h-auto object-contain"></a>
+                <p class="flex items-start gap-2 text-gray-400 text-xs leading-6 mt-4 max-w-xs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"><path d="m12 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg>
+                    <span>Smart digital products and technology solutions that help businesses grow.</span>
+                </p>
+                <div class="flex items-center gap-2.5 mt-4">
+                    <a href="#" aria-label="Facebook" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-blue-600 hover:text-white transition-all duration-300"><svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7Z"/></svg></a>
+                    <a href="#" aria-label="Instagram" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-pink-600 hover:text-white transition-all duration-300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a>
+                    <a href="#" aria-label="LinkedIn" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-blue-700 hover:text-white transition-all duration-300"><svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1a3.6 3.6 0 0 1 3.2-1.8c3.4 0 4 2.2 4 5v6.7h-3.4v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v6H9V9Z"/></svg></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-base font-bold mb-4 flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 text-cyan-400"><path d="M10 13a5 5 0 0 0 7.1 0l2-2A5 5 0 0 0 12 3.9l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.2-1.2"/></svg> Quick Links</h3>
+                <div class="w-8 h-0.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 mt-2 mb-4"></div>
+                <ul class="space-y-2.5 text-xs text-gray-400">
+                    <li><a href="../index.html" class="hover:text-cyan-400 transition-all">&#8250; Home</a></li>
+                    <li><a href="about.html" class="hover:text-cyan-400 transition-all">&#8250; About</a></li>
+                    <li><a href="services.html" class="hover:text-cyan-400 transition-all">&#8250; Services</a></li>
+                    <li><a href="blogs.html" class="hover:text-cyan-400 transition-all">&#8250; Blogs</a></li>
+                    <li><a href="contact.html" class="hover:text-cyan-400 transition-all">&#8250; Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-base font-bold mb-4 flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 text-purple-400"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Our Services</h3>
+                <div class="w-8 h-0.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-500 mt-2 mb-4"></div>
+                <ul class="space-y-2.5 text-xs text-gray-400">
+                    <li><a href="services.html" class="flex items-center gap-2 hover:text-purple-400 transition-colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3 h-3 text-purple-400"><path d="m9 18 6-6-6-6"/></svg> App Development</a></li>
+                    <li><a href="services.html" class="flex items-center gap-2 hover:text-purple-400 transition-colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3 h-3 text-purple-400"><path d="m9 18 6-6-6-6"/></svg> Website Development</a></li>
+                    <li><a href="services.html" class="flex items-center gap-2 hover:text-purple-400 transition-colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3 h-3 text-purple-400"><path d="m9 18 6-6-6-6"/></svg> Software Development</a></li>
+                    <li><a href="services.html" class="flex items-center gap-2 hover:text-purple-400 transition-colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3 h-3 text-purple-400"><path d="m9 18 6-6-6-6"/></svg> Digital Marketing</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-base font-bold mb-4 flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 text-orange-400"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> Get In Touch</h3>
+                <div class="w-8 h-0.5 rounded-full bg-gradient-to-r from-orange-400 to-yellow-400 mt-2 mb-4"></div>
+                <div class="flex items-start gap-2.5 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+                    <div><p class="text-[11px] text-gray-500 mb-0.5">Email Us</p><a href="mailto:hello@aivensys.com" class="text-xs text-gray-300 hover:text-cyan-400 transition-colors">hello@aivensys.com</a></div>
+                </div>
+                <div class="flex items-center gap-2.5 mb-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></div>
+                    <a href="tel:+919720299864" class="text-xs text-gray-300 hover:text-cyan-400 transition-colors">+91 97202 99864</a>
+                </div>
+                <div class="flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400 shrink-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+                    <div><p class="text-[11px] text-gray-500 mb-0.5">Our Service Locations</p><p class="text-xs text-gray-300">Agra, Delhi & Noida</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 pt-5">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="flex items-center gap-2 text-gray-500 text-[11px] text-center md:text-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3.5 h-3.5 text-cyan-400 shrink-0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <span>&copy; <span id="year"></span> <span class="text-gray-300 font-semibold">Aivensys Software Solutions.</span> All Rights Reserved.</span>
+                </p>
+                <div class="flex items-center gap-5 text-[11px] text-gray-500">
+                    <a href="#" class="hover:text-cyan-400 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-cyan-400 transition-colors">Terms &amp; Conditions</a>
+                </div>
+                <a href="../index.html" aria-label="Back to top" class="w-9 h-9 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-cyan-400 hover:bg-cyan-500 hover:text-white transition-all duration-300">&uarr;</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/919720299864" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-[#1EBE57]">
+    <svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.4 0 .01 5.39.01 12.04c0 2.12.56 4.19 1.61 6.01L0 24l6.1-1.6a11.9 11.9 0 0 0 5.95 1.52h.01c6.65 0 12.04-5.4 12.04-12.05 0-3.22-1.25-6.25-3.52-8.52Zm-8.47 18.1h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.78.99 1.01-3.69-.24-.38a9.88 9.88 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.9a9.86 9.86 0 0 1 2.9 7.01c0 5.46-4.44 9.9-9.9 9.9Zm5.44-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+</a>
+
+</body>
+</html>
