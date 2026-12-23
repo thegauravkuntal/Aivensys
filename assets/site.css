@@ -2,9 +2,9 @@
    AIVENSYS — SHARED SITE STYLES (Header, Footer, Theme, Reveal)
    ========================================================= */
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 
-body { font-family: 'DM Sans', sans-serif; }
+body { font-family: 'DM Sans', sans-serif; overflow-x: clip; }
 
 .gradient-text {
     background: linear-gradient(90deg, #108AD9, #9308A7, #F67B0B);
@@ -460,4 +460,16 @@ body.drawer-open { overflow: hidden; }
     background: rgba(120, 185, 255, .14) !important;
     color: #BFE6FF !important;
     border: 1px solid rgba(120, 185, 255, .22) !important;
+}
+
+/* Product feature rows (POS & Billing / KOT / Inventory / Reports) - dark mode fix */
+.dark .product-feature {
+    background: color-mix(in srgb, var(--p) 12%, #111F42) !important;
+    border-color: color-mix(in srgb, var(--p) 28%, transparent) !important;
+}
+.dark .product-feature:hover {
+    background: color-mix(in srgb, var(--p) 20%, #162753) !important;
+}
+.dark .product-feature span[class*="text-[#10266E]"] {
+    color: #EAF2FF !important;
 }
