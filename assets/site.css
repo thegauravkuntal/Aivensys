@@ -449,16 +449,32 @@ html.dark body {
 }
 .mobile-drawer .nav-link { display: block; padding: 14px 0; font-size: 15px; font-weight: 700; width: fit-content; }
 .mobile-drawer .mobile-drawer-cta { margin-top: 18px; display: inline-flex; justify-content: center; width: 100%; }
-.dark .mobile-drawer {
+.dark .mobile-drawer,
+.dark #mobileMenu.mobile-drawer,
+.dark aside#mobileMenu {
     background: #162753 !important;
+    background-color: #162753 !important;
     box-shadow: -20px 0 60px rgba(0, 0, 0, .45) !important;
     border-left: 1px solid rgba(120, 165, 255, .18);
-    color: #E8F0FF;
+    color: #E8F0FF !important;
 }
 .dark .mobile-drawer-head { border-bottom-color: rgba(120, 165, 255, .18) !important; }
 .dark .mobile-drawer-close { background: #1D3368 !important; color: #E8F0FF !important; border-color: rgba(120, 165, 255, .22) !important; }
-.dark .mobile-drawer .nav-link { color: #E8F0FF !important; }
-.dark .mobile-drawer .nav-link.active { color: #59C6FF !important; }
+.dark .mobile-drawer .nav-link,
+.dark #mobileMenu .nav-link,
+.dark #mobileMenu a.nav-link {
+    color: #E8F0FF !important;
+    -webkit-text-fill-color: #E8F0FF !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+.dark .mobile-drawer .nav-link.active,
+.dark #mobileMenu .nav-link.active,
+.dark #mobileMenu a.nav-link.active {
+    color: #59C6FF !important;
+    -webkit-text-fill-color: #59C6FF !important;
+}
+.dark .mobile-drawer nav { display: flex !important; flex-direction: column !important; }
 .dark .mobile-drawer-overlay { background: rgba(2, 6, 18, .6) !important; }
 body.drawer-open { overflow: hidden; }
 
