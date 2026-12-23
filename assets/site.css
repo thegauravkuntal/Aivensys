@@ -418,7 +418,7 @@ html.dark body {
 .mobile-drawer-overlay {
     position: fixed; inset: 0; background: rgba(14, 36, 110, .35);
     opacity: 0; pointer-events: none; transition: opacity .3s ease;
-    z-index: 60;
+    z-index: 80;
 }
 .mobile-drawer-overlay.open { opacity: 1; pointer-events: auto; }
 .mobile-drawer {
@@ -428,7 +428,7 @@ html.dark body {
     box-shadow: -20px 0 50px rgba(14, 36, 110, .14);
     transform: translateX(100%);
     transition: transform .32s cubic-bezier(.22, .9, .2, 1);
-    z-index: 70;
+    z-index: 90;
     display: flex; flex-direction: column;
     padding: 20px 24px 28px;
     overflow-y: auto;
