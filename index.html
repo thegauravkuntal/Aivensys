@@ -464,6 +464,8 @@
             position: relative;
             z-index: 3;
             width: 72%;
+            display: block;
+            transform: translateY(-3.5%);
             filter: drop-shadow(0 22px 28px #3a0f9a40);
         }
         .facets { overflow: visible; }
@@ -556,6 +558,11 @@
             </div>
         </div>
 
+        <a href="tel:+919720410456" class="hidden lg:flex items-center gap-1.5 shrink-0 hover:text-white transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5 text-[#F67B0B]"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+            <span>+91 97204 10456</span>
+        </a>
+
         <!-- SOCIAL ICONS (RIGHT) -->
         <div class="flex items-center gap-2 shrink-0 pl-3 border-l border-white/20">
 
@@ -601,6 +608,8 @@
             <a href="pages/services.html" class="nav-link hover:text-cyan">Services</a>
 
             <a href="pages/blogs.html" class="nav-link hover:text-cyan">Blogs</a>
+
+            <a href="pages/career.html" class="nav-link hover:text-cyan">Career</a>
 
             <a href="pages/contact.html" class="nav-link hover:text-cyan">Contact Us</a>
 
@@ -675,6 +684,7 @@
         <a href="pages/about.html" class="nav-link">About</a>
         <a href="pages/services.html" class="nav-link">Services</a>
         <a href="pages/blogs.html" class="nav-link">Blogs</a>
+        <a href="pages/career.html" class="nav-link hover:text-cyan">Career</a>
         <a href="pages/contact.html" class="nav-link">Contact Us</a>
         </nav>
         <a href="pages/contact.html" class="mobile-drawer-cta nav-cta bg-navy text-white px-5 py-3 rounded-full text-sm font-semibold hover:bg-cyan transition">Let&apos;s Talk &rarr;</a>
@@ -850,7 +860,7 @@
 
             <!-- FLOATING EXPERIENCE CARD -->
 
-            <div class="absolute -bottom-8 -right-3 flex items-center gap-4 rounded-2xl border border-white/70 bg-white p-5 shadow-xl sm:-right-8">
+            <div class="relative z-20 mt-4 flex w-fit items-center gap-4 rounded-2xl border border-white/70 bg-white p-5 shadow-xl sm:absolute sm:-bottom-8 sm:-right-8 sm:mt-0">
 
                 <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#087BD9] to-[#9308A7] text-2xl text-white">
 
@@ -1117,7 +1127,7 @@
             <div class="reveal reveal-left service-card group relative flex flex-col overflow-hidden rounded-[26px] border border-[#9308A7]/15 bg-white shadow-[0_12px_35px_rgba(16,38,110,0.06)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(147,8,167,0.17)]" style="--s:#9308A7; --s2:#D92B9B; transition-delay:.05s">
 
                 <!-- FACETED HEADER -->
-                <div class="service-head relative h-[126px] overflow-hidden">
+                <div class="service-head relative z-20 h-[126px] overflow-hidden rounded-t-[26px]">
                     <div class="service-shine"></div>
                     <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true">
                         <polygon points="0,0 110,0 58,92" fill="#fff" opacity=".10"/>
@@ -1131,8 +1141,9 @@
                             <span class="h-1.5 w-1.5 rounded-full bg-white"></span> SERVICE 01
                         </span>
                     </div>
+                    </div>
                     <!-- ORBITING ICON MEDALLION -->
-                    <div class="service-medallion absolute -bottom-7 right-5 z-20 flex h-16 w-16 items-center justify-center rounded-2xl border-[3px] border-white text-white">
+                    <div class="service-medallion absolute top-[90px] right-5 z-30 flex h-16 w-16 items-center justify-center rounded-2xl border-[3px] border-white text-white">
                         <svg class="service-orbit-ring pointer-events-none absolute -inset-2 h-[76px] w-[76px]" viewBox="0 0 80 80" aria-hidden="true">
                             <circle cx="40" cy="40" r="36" fill="none" stroke="#D92B9B" stroke-width="1.6" stroke-dasharray="5 9" opacity=".75"/>
                             <circle cx="40" cy="4" r="3" fill="#F67B0B"/>
@@ -1142,7 +1153,7 @@
                             <path d="M10 5h4m-3 14h2"/>
                         </svg>
                     </div>
-                </div>
+
 
                 <!-- CARD BODY -->
                 <div class="relative z-10 flex flex-1 flex-col px-5 pb-5 pt-10">
@@ -1178,7 +1189,7 @@
             <div class="reveal reveal-up service-card group relative flex flex-col overflow-hidden rounded-[26px] border border-[#087BD9]/15 bg-white shadow-[0_12px_35px_rgba(16,38,110,0.06)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(8,123,217,0.17)]" style="--s:#087BD9; --s2:#08C9E8; transition-delay:.15s">
 
                 <!-- FACETED HEADER -->
-                <div class="service-head relative h-[126px] overflow-hidden">
+                <div class="service-head relative z-20 h-[126px] overflow-hidden rounded-t-[26px]">
                     <div class="service-shine"></div>
                     <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true">
                         <polygon points="0,0 110,0 58,92" fill="#fff" opacity=".10"/>
@@ -1192,8 +1203,9 @@
                             <span class="h-1.5 w-1.5 rounded-full bg-white"></span> SERVICE 02
                         </span>
                     </div>
+                    </div>
                     <!-- ORBITING ICON MEDALLION -->
-                    <div class="service-medallion absolute -bottom-7 right-5 z-20 flex h-16 w-16 items-center justify-center rounded-2xl border-[3px] border-white text-white">
+                    <div class="service-medallion absolute top-[90px] right-5 z-30 flex h-16 w-16 items-center justify-center rounded-2xl border-[3px] border-white text-white">
                         <svg class="service-orbit-ring pointer-events-none absolute -inset-2 h-[76px] w-[76px]" viewBox="0 0 80 80" aria-hidden="true">
                             <circle cx="40" cy="40" r="36" fill="none" stroke="#08C9E8" stroke-width="1.6" stroke-dasharray="5 9" opacity=".75"/>
                             <circle cx="40" cy="4" r="3" fill="#F67B0B"/>
@@ -1204,7 +1216,7 @@
                             <path d="M7 12h4m-4 3h7"/>
                         </svg>
                     </div>
-                </div>
+
 
                 <!-- CARD BODY -->
                 <div class="relative z-10 flex flex-1 flex-col px-5 pb-5 pt-10">
@@ -1240,7 +1252,7 @@
             <div class="reveal reveal-up service-card group relative flex flex-col overflow-hidden rounded-[26px] border border-[#F67B0B]/15 bg-white shadow-[0_12px_35px_rgba(16,38,110,0.06)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(246,123,11,0.17)]" style="--s:#F67B0B; --s2:#FFC400; transition-delay:.25s">
 
                 <!-- FACETED HEADER -->
-                <div class="service-head relative h-[126px] overflow-hidden">
+                <div class="service-head relative z-20 h-[126px] overflow-hidden rounded-t-[26px]">
                     <div class="service-shine"></div>
                     <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true">
                         <polygon points="0,0 110,0 58,92" fill="#fff" opacity=".10"/>
@@ -1254,8 +1266,9 @@
                             <span class="h-1.5 w-1.5 rounded-full bg-white"></span> SERVICE 03
                         </span>
                     </div>
+                    </div>
                     <!-- ORBITING ICON MEDALLION -->
-                    <div class="service-medallion absolute -bottom-7 right-5 z-20 flex h-16 w-16 items-center justify-center rounded-2xl border-[3px] border-white text-white">
+                    <div class="service-medallion absolute top-[90px] right-5 z-30 flex h-16 w-16 items-center justify-center rounded-2xl border-[3px] border-white text-white">
                         <svg class="service-orbit-ring pointer-events-none absolute -inset-2 h-[76px] w-[76px]" viewBox="0 0 80 80" aria-hidden="true">
                             <circle cx="40" cy="40" r="36" fill="none" stroke="#FFC400" stroke-width="1.6" stroke-dasharray="5 9" opacity=".8"/>
                             <circle cx="40" cy="4" r="3" fill="#9308A7"/>
@@ -1265,7 +1278,7 @@
                             <path d="m9 9-3 3 3 3m6-6 3 3-3 3m-2-7-2 8"/>
                         </svg>
                     </div>
-                </div>
+
 
                 <!-- CARD BODY -->
                 <div class="relative z-10 flex flex-1 flex-col px-5 pb-5 pt-10">
@@ -1301,7 +1314,7 @@
             <div class="reveal reveal-right service-card group relative flex flex-col overflow-hidden rounded-[26px] border border-[#5514B7]/15 bg-white shadow-[0_12px_35px_rgba(16,38,110,0.06)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(85,20,183,0.17)]" style="--s:#5514B7; --s2:#EB4B0C; transition-delay:.35s">
 
                 <!-- FACETED HEADER -->
-                <div class="service-head relative h-[126px] overflow-hidden">
+                <div class="service-head relative z-20 h-[126px] overflow-hidden rounded-t-[26px]">
                     <div class="service-shine"></div>
                     <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true">
                         <polygon points="0,0 110,0 58,92" fill="#fff" opacity=".10"/>
@@ -1315,8 +1328,9 @@
                             <span class="h-1.5 w-1.5 rounded-full bg-white"></span> SERVICE 04
                         </span>
                     </div>
+                    </div>
                     <!-- ORBITING ICON MEDALLION -->
-                    <div class="service-medallion absolute -bottom-7 right-5 z-20 flex h-16 w-16 items-center justify-center rounded-2xl border-[3px] border-white text-white">
+                    <div class="service-medallion absolute top-[90px] right-5 z-30 flex h-16 w-16 items-center justify-center rounded-2xl border-[3px] border-white text-white">
                         <svg class="service-orbit-ring pointer-events-none absolute -inset-2 h-[76px] w-[76px]" viewBox="0 0 80 80" aria-hidden="true">
                             <circle cx="40" cy="40" r="36" fill="none" stroke="#EB4B0C" stroke-width="1.6" stroke-dasharray="5 9" opacity=".75"/>
                             <circle cx="40" cy="4" r="3" fill="#08C9E8"/>
@@ -1327,7 +1341,7 @@
                             <circle cx="5" cy="19" r="2"/>
                         </svg>
                     </div>
-                </div>
+
 
                 <!-- CARD BODY -->
                 <div class="relative z-10 flex flex-1 flex-col px-5 pb-5 pt-10">
@@ -2507,7 +2521,7 @@
                         <div class="team-ring relative h-44 w-44 rounded-full p-[5px] bg-gradient-to-br from-[#087BD9] via-[#08C9E8] to-[#5514B7] shadow-[0_15px_40px_rgba(8,123,217,0.25)] sm:h-52 sm:w-52">
                             <div class="h-full w-full overflow-hidden rounded-full bg-white p-[4px]">
                                 <div class="h-full w-full overflow-hidden rounded-full bg-[#EEF6FF]">
-                                    <img src="imgs/krishna.jpg" alt="Krishna - Founder" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <img src="imgs/krishna.jpg" alt="Krishna Pachori - Founder" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <div class="hidden h-full w-full items-center justify-center product-placeholder bg-gradient-to-br from-[#EAF4FF] to-[#DCEEFF] text-[#087BD9]" style="display:none;">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-16 w-16"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
                                     </div>
@@ -2519,16 +2533,18 @@
                         </span>
                     </div>
                 </div>
-                <div class="text-center lg:text-left">
-                    <p class="text-[11px] font-extrabold tracking-[3px] text-[#087BD9]">FOUNDER</p>
-                    <h3 class="mt-2 text-3xl font-extrabold text-[#10266E] sm:text-4xl">Krishna</h3>
-                    <div class="mx-auto mt-4 h-1 w-14 rounded-full bg-gradient-to-r from-[#087BD9] to-[#08C9E8] lg:mx-0"></div>
-                    <p class="mt-5 max-w-2xl text-sm leading-7 text-[#64748B] sm:text-base sm:leading-8">
+                <div class="text-center">
+                    <p class="text-[11px] font-extrabold tracking-[3px] text-[#087BD9]">FOUNDER &amp; MANAGING DIRECTOR (MD)</p>
+                    <h3 class="mt-2 text-3xl font-extrabold text-[#10266E] sm:text-4xl">Krishna Pachori</h3>
+                    <div class="mx-auto mt-4 h-1 w-14 rounded-full bg-gradient-to-r from-[#087BD9] to-[#08C9E8]"></div>
+                    <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#64748B] sm:text-base sm:leading-8">
                         The visionary behind Aivensys, Krishna leads with a passion for innovation and technology. He believes in turning ideas into powerful digital products that create real business impact.
                     </p>
-                    <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-[#087BD9]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]">
-                        <span class="h-2 w-2 rounded-full bg-[#087BD9]"></span>
-                        Driving Vision &amp; Innovation
+                    <div class="mt-5 flex flex-wrap justify-center gap-2">
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#087BD9]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#087BD9]"></span><span>Business Strategy</span></div>
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#087BD9]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#087BD9]"></span><span>Company Growth</span></div>
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#087BD9]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#087BD9]"></span><span>Marketing &amp; Operations</span></div>
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#087BD9]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#087BD9]"></span><span>Financial Management</span></div>
                     </div>
                 </div>
             </div>
@@ -2541,7 +2557,7 @@
                         <div class="team-ring relative h-44 w-44 rounded-full p-[5px] bg-gradient-to-br from-[#9308A7] via-[#D92B9B] to-[#F67B0B] shadow-[0_15px_40px_rgba(147,8,167,0.25)] sm:h-52 sm:w-52">
                             <div class="h-full w-full overflow-hidden rounded-full bg-white p-[4px]">
                                 <div class="h-full w-full overflow-hidden rounded-full bg-[#FBF1FF]">
-                                    <img src="imgs/zeeshan.jpg" alt="Zeeshan - CEO" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <img src="imgs/zeeshan.jpg" alt="Zeeshan Noor - CEO" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <div class="hidden h-full w-full items-center justify-center product-placeholder bg-gradient-to-br from-[#F8ECFF] to-[#F3DFFF] text-[#9308A7]" style="display:none;">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-16 w-16"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
                                     </div>
@@ -2553,16 +2569,18 @@
                         </span>
                     </div>
                 </div>
-                <div class="text-center lg:text-left lg:order-1">
-                    <p class="text-[11px] font-extrabold tracking-[3px] text-[#9308A7]">CEO</p>
-                    <h3 class="mt-2 text-3xl font-extrabold text-[#10266E] sm:text-4xl">Zeeshan</h3>
-                    <div class="mx-auto mt-4 h-1 w-14 rounded-full bg-gradient-to-r from-[#9308A7] to-[#F67B0B] lg:mx-0"></div>
-                    <p class="mt-5 max-w-2xl text-sm leading-7 text-[#64748B] sm:text-base sm:leading-8">
+                <div class="text-center lg:order-1">
+                    <p class="text-[11px] font-extrabold tracking-[3px] text-[#9308A7]">CO-FOUNDER &amp; CHIEF EXECUTIVE OFFICER (CEO)</p>
+                    <h3 class="mt-2 text-3xl font-extrabold text-[#10266E] sm:text-4xl">Zeeshan Noor</h3>
+                    <div class="mx-auto mt-4 h-1 w-14 rounded-full bg-gradient-to-r from-[#9308A7] to-[#F67B0B]"></div>
+                    <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#64748B] sm:text-base sm:leading-8">
                         As CEO, Zeeshan drives strategy, growth, and client relationships at Aivensys. With a strong focus on quality and execution, he ensures every project delivers real value to businesses.
                     </p>
-                    <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-[#9308A7]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]">
-                        <span class="h-2 w-2 rounded-full bg-[#9308A7]"></span>
-                        Strategy &amp; Business Growth
+                    <div class="mt-5 flex flex-wrap justify-center gap-2">
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#9308A7]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#9308A7]"></span><span>Sales &amp; Business Development</span></div>
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#9308A7]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#9308A7]"></span><span>Client Acquisition</span></div>
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#9308A7]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#9308A7]"></span><span>Partnerships</span></div>
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#9308A7]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#9308A7]"></span><span>Revenue Generation</span></div>
                     </div>
                 </div>
             </div>
@@ -2575,7 +2593,7 @@
                         <div class="team-ring relative h-44 w-44 rounded-full p-[5px] bg-gradient-to-br from-[#F67B0B] via-[#FFB347] to-[#E75B10] shadow-[0_15px_40px_rgba(246,123,11,0.25)] sm:h-52 sm:w-52">
                             <div class="h-full w-full overflow-hidden rounded-full bg-white p-[4px]">
                                 <div class="h-full w-full overflow-hidden rounded-full bg-[#FFF7EF]">
-                                    <img src="imgs/gaurav.jpg" alt="Gaurav - Software Developer" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <img src="imgs/gaurav.jpg" alt="Gaurav Kuntal - IT & Tech Specialist" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <div class="hidden h-full w-full items-center justify-center product-placeholder bg-gradient-to-br from-[#FFF3E3] to-[#FFE7CC] text-[#F67B0B]" style="display:none;">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-16 w-16"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
                                     </div>
@@ -2587,16 +2605,18 @@
                         </span>
                     </div>
                 </div>
-                <div class="text-center lg:text-left">
-                    <p class="text-[11px] font-extrabold tracking-[3px] text-[#F67B0B]">SOFTWARE DEVELOPER</p>
-                    <h3 class="mt-2 text-3xl font-extrabold text-[#10266E] sm:text-4xl">Gaurav</h3>
-                    <div class="mx-auto mt-4 h-1 w-14 rounded-full bg-gradient-to-r from-[#F67B0B] to-[#FFD000] lg:mx-0"></div>
-                    <p class="mt-5 max-w-2xl text-sm leading-7 text-[#64748B] sm:text-base sm:leading-8">
-                        Gaurav brings ideas to life through clean code and smart development. He focuses on building reliable, scalable, and user-friendly digital solutions that perform beautifully.
+                <div class="text-center">
+                    <p class="text-[11px] font-extrabold tracking-[3px] text-[#F67B0B]">IT &amp; TECH SPECIALIST</p>
+                    <h3 class="mt-2 text-3xl font-extrabold text-[#10266E] sm:text-4xl">Gaurav Kuntal</h3>
+                    <div class="mx-auto mt-4 h-1 w-14 rounded-full bg-gradient-to-r from-[#F67B0B] to-[#FFD000]"></div>
+                    <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#64748B] sm:text-base sm:leading-8">
+                        Gaurav brings ideas to life through smart technical solutions and hands-on IT expertise. He focuses on building reliable, scalable, and user-friendly digital systems that perform beautifully.
                     </p>
-                    <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-[#F67B0B]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]">
-                        <span class="h-2 w-2 rounded-full bg-[#F67B0B]"></span>
-                        Building Smart Digital Products
+                    <div class="mt-5 flex flex-wrap justify-center gap-2">
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#F67B0B]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#F67B0B]"></span><span>Software Development</span></div>
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#F67B0B]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#F67B0B]"></span><span>Technical Support</span></div>
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#F67B0B]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#F67B0B]"></span><span>Website Development</span></div>
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#F67B0B]/15 bg-white px-4 py-2 text-xs font-semibold text-[#10266E]"><span class="h-2 w-2 shrink-0 rounded-full bg-[#F67B0B]"></span><span>Product Maintenance</span></div>
                     </div>
                 </div>
             </div>
@@ -3148,6 +3168,8 @@
 
 </body>
 </html>
+
+
 
 
 
